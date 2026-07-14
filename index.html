@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Schools &amp; Departments: Internship Research Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Source Sans 3','Segoe UI',sans-serif;color:#2b2e34;background:#faf9f6;line-height:1.7;font-size:16px}
+
+/* ============================================================
+   DECORATIVE SIDE ACCENTS
+   ============================================================ */
+body::before,body::after{content:'';position:fixed;top:0;bottom:0;width:3px;z-index:9999;pointer-events:none}
+body::before{left:0;background:linear-gradient(180deg,#a8c5a0 0%,#d4c9a8 50%,#b5c9d6 100%)}
+body::after{right:0;background:linear-gradient(180deg,#b5c9d6 0%,#d4c9a8 50%,#a8c5a0 100%)}
+
+/* leaf accents */
+.leaf-accent{position:fixed;pointer-events:none;z-index:9998;opacity:.12}
+.leaf-accent.left{left:8px;top:20%;width:40px;height:120px;background:radial-gradient(ellipse at 30% 50%,#7a9e6c,transparent 70%);border-radius:0 60% 0 60%;transform:rotate(-15deg)}
+.leaf-accent.right{right:8px;top:55%;width:40px;height:120px;background:radial-gradient(ellipse at 70% 50%,#7a9e6c,transparent 70%);border-radius:60% 0 60% 0;transform:rotate(15deg)}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav{position:sticky;top:0;z-index:1000;background:rgba(250,249,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e0ddd4;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#3d5a3a;white-space:nowrap}
+nav ul{list-style:none;display:flex;gap:1.2rem;flex-wrap:wrap}
+nav ul li a{text-decoration:none;color:#4a6a47;font-size:.88rem;font-weight:500;padding:.35rem .5rem;border-radius:4px;transition:background .2s}
+nav ul li a:hover{background:#d5e2c8}
+.download-btn{background:#3d5a3a;color:#fff;border:none;padding:.45rem 1rem;border-radius:6px;font-size:.85rem;cursor:pointer;font-family:inherit;font-weight:600;transition:background .2s}
+.download-btn:hover{background:#2c4429}
+
+/* ============================================================
+   PAGE SECTIONS (one per "page")
+   ============================================================ */
+.page{max-width:1020px;margin:0 auto;padding:3rem 2.5rem 4rem;position:relative}
+.page + .page{border-top:2px solid #d5dfc8}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1{font-family:'Playfair Display',serif;font-size:2.6rem;color:#2c4429;margin-bottom:.6rem;line-height:1.2}
+h2{font-family:'Playfair Display',serif;font-size:1.85rem;color:#3d5a3a;margin:2.4rem 0 .8rem;border-bottom:2px solid #c9d6b8;padding-bottom:.4rem}
+h3{font-family:'Playfair Display',serif;font-size:1.35rem;color:#4a6a47;margin:1.6rem 0 .5rem}
+h4{font-weight:600;color:#5a7a57;margin:1rem 0 .4rem;font-size:1.05rem}
+p,li{color:#2b2e34}
+p+p{margin-top:.7rem}
+ul,ol{padding-left:1.4rem;margin:.5rem 0}
+li{margin-bottom:.35rem}
+
+/* ============================================================
+   CARDS & BOXES
+   ============================================================ */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin:1rem 0}
+.card{background:#fff;border:1px solid #d8ddd0;border-radius:10px;padding:1.2rem 1.3rem;transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 16px rgba(61,90,58,.1)}
+.card h4{margin-top:0;color:#3d5a3a;font-family:'Playfair Display',serif}
+.card p{font-size:.92rem;color:#4a4e54}
+.card .tag{display:inline-block;background:#e8f0e0;color:#3d5a3a;font-size:.72rem;font-weight:600;padding:.15rem .55rem;border-radius:3px;margin-right:.3rem;margin-bottom:.3rem}
+
+.info-box{background:#eef4e8;border-left:4px solid #7a9e6c;padding:1rem 1.3rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.info-box.alt{background:#e8f0f4;border-left-color:#6a8ea4}
+
+/* ============================================================
+   FOCUS AREA LIST (a-z)
+   ============================================================ */
+.focus-list{counter-reset:focus}
+.focus-list>li{list-style:none;counter-increment:focus;margin-bottom:1.2rem;background:#fff;border:1px solid #e0ddd4;border-radius:8px;padding:1rem 1.3rem}
+.focus-list>li::before{content:counter(focus, lower-alpha) ".";font-family:'Playfair Display',serif;font-weight:700;color:#3d5a3a;font-size:1.1rem;margin-right:.5rem}
+.focus-list li h4{display:inline;margin:0}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.progress-section{background:#fff;border:1px solid #d8ddd0;border-radius:10px;padding:1.5rem 2rem;margin:1.5rem 0}
+.progress-bar-track{width:100%;height:28px;background:#e8e6de;border-radius:14px;overflow:hidden;margin:.8rem 0}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#7a9e6c,#5a8a4a);border-radius:14px;transition:width .6s ease;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:700;min-width:40px}
+.progress-controls{display:flex;align-items:center;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.progress-controls label{font-size:.9rem;font-weight:500;color:#3d5a3a}
+.progress-controls input[type="range"]{flex:1;min-width:180px;accent-color:#5a8a4a}
+.progress-controls input[type="date"]{padding:.3rem .6rem;border:1px solid #c0c8b8;border-radius:6px;font-family:inherit;font-size:.85rem}
+.progress-log{margin-top:1rem;font-size:.85rem;color:#6a6e74}
+.progress-log div{padding:.2rem 0;border-bottom:1px solid #eee}
+.progress-log strong{color:#3d5a3a}
+
+/* ============================================================
+   SOURCES
+   ============================================================ */
+.sources-list{list-style:none;padding-left:0}
+.sources-list li{margin-bottom:.4rem;padding:.4rem .6rem;background:#f5f5f0;border-radius:4px;word-break:break-all}
+.sources-list li a{color:#3a6a8a;text-decoration:none;font-size:.88rem}
+.sources-list li a:hover{text-decoration:underline}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print{
+  nav,.download-btn,.progress-controls{display:none!important}
+  body::before,body::after,.leaf-accent{display:none!important}
+  .page{page-break-before:always;padding:1.5rem}
+  .page:first-of-type{page-break-before:auto}
+  h2{page-break-after:avoid}
+  .card,.info-box{break-inside:avoid}
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:768px){
+  nav{flex-direction:column;height:auto;padding:.6rem 1rem;gap:.4rem}
+  nav ul{gap:.5rem}
+  .page{padding:2rem 1.2rem}
+  h1{font-size:1.9rem}
+  h2{font-size:1.45rem}
+  .card-grid{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   LEAF SVG DECORATION IN HEADINGS
+   ============================================================ */
+.section-icon{display:inline-block;margin-right:.4rem;vertical-align:middle;opacity:.55}
+</style>
+</head>
+<body>
+
+<!-- Decorative leaves -->
+<div class="leaf-accent left"></div>
+<div class="leaf-accent right"></div>
+
+<!-- ==========================================================
+     NAVIGATION
+     ========================================================== -->
+<nav>
+  <div class="logo">Internship Research Guide</div>
+  <ul>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#schools">Schools &amp; Departments</a></li>
+    <li><a href="#application">Application</a></li>
+    <li><a href="#cornell-mbg">Cornell MBG REU</a></li>
+    <li><a href="#nih-besip">NIH BESIP</a></li>
+    <li><a href="#additional">Additional Programs</a></li>
+    <li><a href="#progress">Progress</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+  <button class="download-btn" onclick="window.print()">Download as PDF</button>
+</nav>
+
+<!-- ==========================================================
+     PAGE: REFLECTION
+     ========================================================== -->
+<section class="page" id="reflection">
+  <h1>Reflection</h1>
+  <div class="info-box">
+    <p>Other options to publish the website include using a different hosting service to replace the repository cloud server of GitHub, as other major cloud hosting platforms are not available for free or require a subscription. Available options to use include Vercel and Netlify, both of which have already been used in testing stages to configure and plan the first draft.</p>
+    <p>In a collaborative setting, the workload for this specific addition would be split between individuals putting all of their effort on a specific internship for a specific major (for example, two individuals working on one opportunity while two others work on another). In a situation with only three people, one person would have to share tasks with both others. This format is used to ensure that individuals can focus on a specific major, as there are many similar and repetitive tasks.</p>
+    <p>The project would follow a simple planning, draft, review, update, and finalizing process, in which team members would work closely with partners on their specific major to maximize quality on each. Planning, check-ups, and review would be done with each other and as a group to find areas that might have been looked over. A heavy emphasis will be placed on constant and clear communication to make sure that we are doing everything we need to.</p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PAGE: SCHOOLS & DEPARTMENTS
+     ========================================================== -->
+<section class="page" id="schools">
+  <h1>Schools &amp; Departments</h1>
+
+  <h2>Cornell MBG REU</h2>
+  <h4>Host Organization</h4>
+  <p><strong>Cornell University, College of Agriculture and Life Sciences (CALS)</strong>, Department of Molecular Biology and Genetics (MBG)</p>
+  <p>This NSF-funded summer program is jointly supported by the Weill Institute of Cell and Molecular Biology, the Division of Nutritional Sciences, and the Department of Molecular Biology and Genetics at Cornell University.</p>
+
+  <h3>Key Departments &amp; Research Areas</h3>
+  <ul>
+    <li><strong>Department of Molecular Biology and Genetics</strong> Primary host; covers genetics, genomics, cell signaling, and molecular biology</li>
+    <li><strong>Weill Institute of Cell and Molecular Biology</strong> Supports cell signaling research and infrastructure</li>
+    <li><strong>Division of Nutritional Sciences</strong> Co-funder with interdisciplinary overlap</li>
+    <li><strong>Cornell University Graduate Fields:</strong> Biochemistry, Molecular, and Cell Biology (BMCB); Genetics, Genomics, and Development (GGD); Biophysics</li>
+  </ul>
+
+  <div class="info-box">
+    <p>The MBG+ Diversity Council, a student-led organization, represents graduate students from the BMCB, GGD, and Biophysics fields. Its mission is to promote and expand the diversity of the MBG community and create an inclusive environment for all.</p>
+  </div>
+
+  <h2>NIH BESIP</h2>
+  <h4>Host Organization</h4>
+  <p><strong>National Institutes of Health (NIH)</strong>, National Institute of Biomedical Imaging and Bioengineering (NIBIB), hosted by the BETA Center</p>
+
+  <h3>Key Departments &amp; Research Areas</h3>
+  <ul>
+    <li><strong>National Institute of Biomedical Imaging and Bioengineering (NIBIB)</strong> Primary host institute for BESIP</li>
+    <li><strong>BETA Center</strong> Program administration and coordination</li>
+    <li><strong>NIH Intramural Research Program (IRP)</strong> Broader research umbrella housing multiple NIH institutes</li>
+    <li><strong>Research areas include:</strong> biomedical imaging, device development, computational modeling, tissue engineering, biosensors, and signal processing</li>
+  </ul>
+
+  <div class="info-box alt">
+    <p>The program is open to students in biomedical engineering and related majors, as well as those from unrelated majors who plan to pursue BME in graduate school. Research areas span all five Stanford Institutes of Medicine disciplines at the broader NIH campus level: immunology, cancer biology, stem cells, neuroscience, and cardiovascular research.</p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PAGE: APPLICATION
+     ========================================================== -->
+<section class="page" id="application">
+  <h1>Application Process</h1>
+
+  <h2>Cornell MBG REU</h2>
+
+  <h3>Eligibility Requirements</h3>
+  <ul>
+    <li>Must be a current undergraduate who will not graduate before August 2026</li>
+    <li>Must be a U.S. citizen or permanent resident</li>
+    <li>Selection is based on academic standing and faculty recommendations</li>
+    <li>Students from undergraduate institutions with limited research opportunities are encouraged to apply</li>
+    <li>Preference given to students entering their sophomore, junior, or senior years, majoring in the life sciences</li>
+    <li>Overall GPA of at least 3.3 preferred, but minimally 3.0</li>
+  </ul>
+
+  <h3>Application Components</h3>
+  <ul>
+    <li><strong>Current GPA</strong></li>
+    <li><strong>Academic Transcript(s):</strong> Transcripts from all undergraduate institutions attended. Official or unofficial versions are accepted.</li>
+    <li><strong>Resume:</strong> Optional upload through the application form (not required)</li>
+    <li><strong>Personal Statement 1:</strong> Describe your current research interests; how coursework, previous research projects, or other experiences have influenced your interests; your future educational and career goals; and how training as a researcher fits with those goals.</li>
+    <li><strong>Personal Statement 2:</strong> Explain how your life experiences would inform your contributions to a learning community devoted to Cornell's commitment to being an institution where any person can find instruction in any study.</li>
+  </ul>
+
+  <h3>Program Benefits</h3>
+  <ul>
+    <li>Summer stipend of $7,000</li>
+    <li>On-campus housing</li>
+    <li>A meal allowance</li>
+    <li>A budget for travel to and from Ithaca</li>
+    <li>A bus pass for transportation on campus and into town</li>
+  </ul>
+
+  <div class="info-box">
+    <p><strong>Program Dates:</strong> June 1, 2026 &ndash; August 7, 2026. Applications accepted December 1, 2025 &ndash; February 1, 2026. Funded by the National Science Foundation (REU Award #2349577).</p>
+    <p><strong>Note:</strong> Because the REU experience is an intensive ten-week program, REU participants are not allowed to take classes during the program.</p>
+  </div>
+
+  <h2>NIH BESIP</h2>
+
+  <h3>Eligibility Requirements</h3>
+  <ul>
+    <li>Must be at least 18 years old by June 15, 2026</li>
+    <li>Must be a United States citizen or permanent resident</li>
+    <li>Must have an average GPA of 3.0 or greater</li>
+    <li>Must be enrolled in an accredited college or university in the United States, working towards a bachelor's degree in engineering, physical science, or computer science</li>
+    <li>At least one letter of recommendation must come from a faculty member or MD, PhD, or MD/PhD research supervisor who can speak directly to your aptitude for research</li>
+    <li>Must have completed at least three years of undergraduate study by summer 2026, be returning to school for at least one more semester (graduate no earlier than December 2026), and have had prior hands-on experience in biomedical engineering research</li>
+  </ul>
+
+  <h3>Application Components</h3>
+  <ul>
+    <li><strong>Coursework:</strong> Complete list of all college courses and grades. An official transcript will be requested of selected interns before the program starts.</li>
+    <li><strong>CV/Resume:</strong> Mandatory; should include education, achievements, recent research and work experience, activities, and awards.</li>
+    <li><strong>References:</strong> Letters from individuals who can speak to your suitability, such as a faculty member familiar with your academic record or a research lab leader. If applying to the BESIP-BME track, at least one letter must come from an MD, PhD, or MD/PhD research supervisor.</li>
+    <li><strong>Personal Statement (~500 words):</strong> Discuss career goals, technical and research interests, reasons for applying to BESIP, potential benefits of participation, and other background information.</li>
+  </ul>
+
+  <h3>Program Benefits</h3>
+  <ul>
+    <li>Students who have completed one year of undergraduate education: monthly stipend of $3,010, totaling approximately $6,800 for 10 weeks</li>
+    <li>Students who have completed three years of undergraduate coursework: 10-week total of approximately $7,500</li>
+    <li>Full-time lab work alongside top-flight experts on the NIH campus</li>
+    <li>Program-wide lectures, tours, and professional development</li>
+  </ul>
+</section>
+
+<!-- ==========================================================
+     PAGE: CORNELL MBG REU, FOCUS AREAS
+     ========================================================== -->
+<section class="page" id="cornell-mbg">
+  <h1>Cornell MBG REU: Focus Areas</h1>
+  <p><strong>Program:</strong> Molecular Biology and Genetics of Cell Signaling, NSF-funded, intensive ten-week summer program for ten students, with a goal of broadening access to research.</p>
+
+  <h2>A. Course Requirements for Internship</h2>
+  <ol class="focus-list">
+    <li>
+      <h4>BIOMG 1350 / Introductory Biology: Cell and Developmental Biology (or equivalent)</h4>
+      <ul>
+        <li><strong>Purpose:</strong> Builds foundational understanding of cellular processes essential for cell signaling research.</li>
+        <li><strong>Key Concepts:</strong> Cell structure and organelles; membrane transport; cytoskeleton and motility; cell signaling pathways (e.g., receptor tyrosine kinases, G-protein coupled receptors); cell cycle regulation; apoptosis; stem cell biology; embryonic development; gene expression regulation; intracellular trafficking.</li>
+        <li><strong>Typical Assignments:</strong> Lab reports from microscopy/wet lab exercises; exams with diagrams; group projects on signaling case studies; quizzes on pathways.</li>
+        <li><strong>Prerequisites:</strong> Intro biology/chemistry. They matter because they ensure you can handle lab safety, basic techniques, and conceptual integration.</li>
+        <li><strong>Connection to Internship:</strong> Directly supports daily lab work on signaling mechanisms, mutant analysis, and interpreting cellular phenotypes.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>BIOMG 2800 / Lectures in Genetics and Genomics (or equivalent Genetics course)</h4>
+      <ul>
+        <li><strong>Purpose:</strong> Covers inheritance, gene function, and modern genomic tools critical for genetic approaches to cell signaling.</li>
+        <li><strong>Key Concepts:</strong> Mendelian genetics; linkage and recombination; mutations and suppressors; CRISPR and genome editing; epigenetics; transcriptomics; population genetics; model organisms (yeast, Drosophila, C. elegans, mice); genetic screens; gene regulation.</li>
+        <li><strong>Typical Assignments:</strong> Problem sets on crosses/pedigrees; data analysis from sequencing; research papers and presentations; exams.</li>
+        <li><strong>Prerequisites:</strong> Intro biology. Foundational for hypothesis-driven genetic experiments in REUs.</li>
+        <li><strong>Connection:</strong> Enables participation in genetic screens, mutant characterization, and signaling pathway dissection common in MBG labs.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Biochemistry (e.g., BIOMG or equivalent)</h4>
+      <ul>
+        <li><strong>Purpose:</strong> Links molecular structure to function in signaling proteins and enzymes.</li>
+        <li><strong>Key Concepts:</strong> Protein structure/folding; enzyme kinetics; metabolic pathways; post-translational modifications; signal transduction cascades; protein-protein interactions; nucleic acid biochemistry; bioenergetics; recombinant protein techniques.</li>
+        <li><strong>Typical Assignments:</strong> Lab purifications/assays; kinetics calculations; literature-based projects; exams.</li>
+        <li><strong>Prerequisites:</strong> Organic chemistry + intro biology. Critical for understanding molecular mechanisms.</li>
+        <li><strong>Connection:</strong> Supports biochemical assays, Western blots, co-IPs, and interpreting signaling outputs.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Molecular Biology Techniques/Lab Course (Bonus 4th, if available)</h4>
+      <p>Hands-on cloning, PCR, and other molecular biology laboratory techniques.</p>
+    </li>
+  </ol>
+
+  <h2>B. Tools &amp; Technologies</h2>
+  <ol class="focus-list">
+    <li>
+      <h4>PCR / qPCR</h4>
+      <ul>
+        <li><strong>What it does:</strong> Amplifies specific DNA/RNA sequences.</li>
+        <li><strong>Why used:</strong> Quantify gene expression, clone genes, genotype mutants.</li>
+        <li><strong>Intern tasks:</strong> Set up reactions, analyze gels, troubleshoot amplification.</li>
+        <li><strong>Skills required:</strong> Pipetting accuracy, primer design basics.</li>
+        <li><strong>Learning difficulty:</strong> Low&ndash;medium.</li>
+        <li><strong>Resources:</strong> Addgene tutorials, YouTube (NEB), Coursera molecular bio modules.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>CRISPR-Cas9 Genome Editing</h4>
+      <ul>
+        <li><strong>What it does:</strong> Precise gene knockout/editing.</li>
+        <li><strong>Why used:</strong> Test gene function in signaling pathways.</li>
+        <li><strong>Intern tasks:</strong> Design guides, transfect cells, screen edits.</li>
+        <li><strong>Skills required:</strong> Molecular cloning, cell culture.</li>
+        <li><strong>Learning difficulty:</strong> Medium&ndash;high.</li>
+        <li><strong>Resources:</strong> Addgene CRISPR guide, Benchling (free), iBiology videos.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Western Blotting / Immunoblotting</h4>
+      <ul>
+        <li><strong>What it does:</strong> Detects specific proteins and modifications.</li>
+        <li><strong>Why used:</strong> Measure signaling activation (phosphorylation).</li>
+        <li><strong>Intern tasks:</strong> Sample prep, gel running, antibody probing, quantification.</li>
+        <li><strong>Skills required:</strong> Protein handling, gel electrophoresis.</li>
+        <li><strong>Learning difficulty:</strong> Medium.</li>
+        <li><strong>Resources:</strong> Abcam or Thermo Fisher protocols, YouTube lab channels.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Fluorescence Microscopy / Confocal Imaging</h4>
+      <ul>
+        <li><strong>What it does:</strong> Visualizes cellular localization and dynamics.</li>
+        <li><strong>Why used:</strong> Study signaling protein localization.</li>
+        <li><strong>Intern tasks:</strong> Sample prep, image acquisition, basic analysis.</li>
+        <li><strong>Skills required:</strong> Sample mounting, software use (ImageJ).</li>
+        <li><strong>Learning difficulty:</strong> Medium.</li>
+        <li><strong>Resources:</strong> Nikon or Zeiss tutorials, Fiji/ImageJ docs.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Flow Cytometry / FACS</h4>
+      <ul>
+        <li><strong>What it does:</strong> Analyzes cell populations by fluorescence.</li>
+        <li><strong>Why used:</strong> Sort cells, measure signaling reporters.</li>
+        <li><strong>Intern tasks:</strong> Run samples, analyze data (with guidance).</li>
+        <li><strong>Skills required:</strong> Cell culture, data interpretation.</li>
+        <li><strong>Learning difficulty:</strong> Medium&ndash;high.</li>
+        <li><strong>Resources:</strong> BD Biosciences tutorials, Purdue Cytometry online.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>C. Key Skills</h2>
+  <ol class="focus-list">
+    <li>
+      <h4>Molecular Cloning / Recombinant DNA Techniques</h4>
+      <p>Precise manipulation of DNA for experiments. Used for gene expression constructs. Developed in molecular bio/genetics courses. Requires pipetting/sterile technique. Start in high school via online kits or AP Bio labs.</p>
+    </li>
+    <li>
+      <h4>Cell Culture &amp; Aseptic Technique</h4>
+      <p>Maintain living cells for assays. Used daily in signaling studies. From cell bio/biochem labs. Requires attention to contamination. Learn via virtual labs or high school biology.</p>
+    </li>
+    <li>
+      <h4>Scientific Communication (Oral/Written)</h4>
+      <p>Present findings clearly. Used in lab meetings, posters, and the final REU symposium. Developed in lab report courses. Requires clarity and audience awareness. Practice via science fairs or blogging.</p>
+    </li>
+    <li>
+      <h4>Teamwork &amp; Collaboration</h4>
+      <p>Work with lab members/mentors. Essential in interdisciplinary signaling research. Built through group projects. Requires interpersonal awareness. Join high school science clubs.</p>
+    </li>
+    <li>
+      <h4>Experimental Design &amp; Critical Thinking</h4>
+      <p>Form hypotheses, troubleshoot, interpret data. Core to independent REU projects. Strengthened in advanced bio/genetics courses. Requires logical reasoning and adaptability. Start with science fair projects or online problem sets.</p>
+    </li>
+  </ol>
+
+  <h2>D. Skill Gap Analysis</h2>
+  <div class="info-box">
+    <ul>
+      <li><strong>Skills You May Have:</strong> Basic biology/chemistry knowledge, pipetting, data recording, experience with basic experiments, organization and task management.</li>
+      <li><strong>Partially Have:</strong> Lab report writing, basic stats, math skills for analysis.</li>
+      <li><strong>Likely Lack:</strong> Advanced techniques (CRISPR, Westerns), independent project management, primary literature reading, time management/planning.</li>
+      <li><strong>Courses Needed:</strong> The 3&ndash;4 listed in Section A.</li>
+      <li><strong>Tools Needed:</strong> Hands-on practice with PCR, microscopy, etc.</li>
+      <li><strong>Estimated Time:</strong> 6&ndash;12 months of consistent effort (courses + projects).</li>
+    </ul>
+  </div>
+
+  <h3>6&ndash;12 Month Learning Plan</h3>
+  <ol>
+    <li><strong>Months 1&ndash;3:</strong> Complete online intro courses + basic lab skills (PCR, cloning simulations).</li>
+    <li><strong>Months 4&ndash;6:</strong> Take advanced high school or dual-enrollment bio/genetics; start a simple project (e.g., bacterial transformation).</li>
+    <li><strong>Months 7&ndash;9:</strong> Read papers, learn ImageJ/Benchling; seek shadowing or virtual internships.</li>
+    <li><strong>Months 10&ndash;12:</strong> Apply to REU; build portfolio (poster, reports); practice presentations.</li>
+  </ol>
+
+  <h2>E. High School Preparation Roadmap</h2>
+  <ul>
+    <li><strong>Recommended Courses:</strong> Honors/AP Biology, AP Chemistry, AP Calculus/Statistics, Physics, English (for writing).</li>
+    <li><strong>Extracurriculars:</strong> Science Olympiad, Research clubs, Science Bowl.</li>
+    <li><strong>Online Courses:</strong> Coursera/edX (Molecular Biology, Genomics &ndash; MIT OpenCourseWare), Khan Academy Biology/Chemistry.</li>
+    <li><strong>Tools to Learn:</strong> ImageJ, Benchling, basic Python/R for data.</li>
+    <li><strong>Projects:</strong> Home DNA extraction, bacterial transformation kits, literature review poster on a signaling pathway.</li>
+    <li><strong>Competitions/Clubs:</strong> Intel ISEF, Regeneron STS, local science fairs, Science Olympiad, Biology Olympiad, Technology Student Association (TSA).</li>
+    <li><strong>Summer Programs:</strong> NIH HS-SIP, Stanford SIMR, other REU-affiliated pre-college or Cornell pre-college options.</li>
+  </ul>
+</section>
+
+<!-- ==========================================================
+     PAGE: CORNELL MBG REU, DEEP STUDY
+     ========================================================== -->
+<section class="page" id="cornell-deep">
+  <h1>Cornell MBG REU: Deep Study</h1>
+
+  <h2>9. Internship Deep Study</h2>
+
+  <h3>Daily Responsibilities</h3>
+  <p>Full-time lab work (experiments, data collection/analysis); lab meetings; journal clubs; professional development workshops; independent project progress. Typical commitment is 35&ndash;40+ hours per week. Participants work directly with graduate students, postdocs, and other lab personnel in a friendly, stimulating, and international environment.</p>
+
+  <h3>Mentor/Manager Review Process</h3>
+  <p>Regular one-on-one meetings with a faculty or postdoc mentor; weekly progress updates; mid-program check-ins. At the beginning of the program, participants attend a lab safety training session and a responsible conduct of research (RCR) session. Participants provide their top three choices of preferred mentors from a curated list, and the selection committee matches students with aligned projects.</p>
+
+  <h3>Weekly REU Lunch Seminar</h3>
+  <p>Participants attend a weekly lunch seminar where they hear scientific presentations by different faculty, learn about graduate school and scientific careers, and receive guidance on how to apply to graduate school and various graduate fellowships.</p>
+
+  <h3>Evaluation</h3>
+  <p>Based on research progress, final poster/oral presentation at the end-of-program symposium, lab performance/initiative, and reflection. Strong emphasis on growth and contribution to the lab's cell signaling work. No grades are given, but letters of recommendation are common outcomes. Participants practice their talk and poster with lab members and receive feedback before the symposium.</p>
+</section>
+
+<!-- ==========================================================
+     PAGE: NIH BESIP, FOCUS AREAS
+     ========================================================== -->
+<section class="page" id="nih-besip">
+  <h1>NIH BESIP: Focus Areas</h1>
+  <p><strong>Program:</strong> Biomedical Engineering Summer Internship Program, 24 student interns working for 10 weeks on cutting-edge research projects alongside top-flight experts on the NIH campus. Hosted by the BETA Center.</p>
+
+  <h2>A. Recommended Prerequisite Courses</h2>
+  <p>BESIP expects strong engineering + biology foundations.</p>
+  <ol class="focus-list">
+    <li>
+      <h4>Biomedical Engineering Core (e.g., Introduction to Biomedical Engineering or Bioinstrumentation)</h4>
+      <ul>
+        <li><strong>Purpose:</strong> Introduces engineering principles applied to biological systems and medical problems.</li>
+        <li><strong>Key Concepts:</strong> Biomechanics; biomaterials; bioinstrumentation; physiological modeling; imaging modalities (MRI, ultrasound); biosensors; tissue engineering; signal processing in biology; medical device design; regulatory aspects; transport phenomena in tissues; computational modeling of biological systems.</li>
+        <li><strong>Typical Assignments:</strong> Design projects (e.g., simple device prototypes); lab reports on instrumentation; MATLAB simulations; case studies on medical devices; exams.</li>
+        <li><strong>Prerequisites:</strong> Physics, calculus, intro biology/chemistry. They provide the quantitative and biological grounding needed for lab integration.</li>
+        <li><strong>Connection to Internship:</strong> Supports work on device development, imaging, or sensor projects common in NIH BME labs.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Signals and Systems / Biological Signal Processing</h4>
+      <ul>
+        <li><strong>Purpose:</strong> Teaches analysis of biological signals and system dynamics.</li>
+        <li><strong>Key Concepts:</strong> Fourier transforms; filtering; control theory; time/frequency domain analysis; feedback systems; image processing; neural signals; hemodynamic modeling; data acquisition; noise reduction; machine learning basics for bio-data.</li>
+        <li><strong>Typical Assignments:</strong> Programming assignments (MATLAB/Python); signal analysis projects; lab experiments with sensors; final design report.</li>
+        <li><strong>Prerequisites:</strong> Differential equations, linear algebra, circuits. Essential for quantitative BME work.</li>
+        <li><strong>Connection:</strong> Critical for processing data from imaging, sensors, or physiological monitoring in NIH projects.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Cell and Molecular Biology or Biochemistry (for engineers)</h4>
+      <ul>
+        <li><strong>Purpose:</strong> Bridges engineering with biological mechanisms.</li>
+        <li><strong>Key Concepts:</strong> Cell structure; molecular signaling; DNA/RNA/protein basics; enzyme kinetics; biomechanics at cellular level; biomaterials interactions; gene expression; immunology basics; tissue responses.</li>
+        <li><strong>Typical Assignments:</strong> Labs (microscopy, assays); literature reviews; integration projects combining engineering + biology.</li>
+        <li><strong>Prerequisites:</strong> Intro biology/chemistry. Helps engineers understand the "bio" in biomedical engineering.</li>
+        <li><strong>Connection:</strong> Enables meaningful contributions to projects involving tissue engineering, drug delivery, or molecular imaging.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Circuits/Electronics + Lab, or Computational Modeling/Bioinformatics (Bonus 4th)</h4>
+      <p>Supplementary courses that deepen the quantitative or computational toolkit for NIH BME research.</p>
+    </li>
+  </ol>
+
+  <h2>B. Tools &amp; Technologies</h2>
+  <ol class="focus-list">
+    <li>
+      <h4>MATLAB / Python (for modeling &amp; data analysis)</h4>
+      <ul>
+        <li><strong>What it does:</strong> Numerical computing, simulation, and data processing.</li>
+        <li><strong>Why used:</strong> Model biological systems, analyze large datasets from imaging/sensors.</li>
+        <li><strong>Intern tasks:</strong> Script simulations, process experimental data, create visualizations.</li>
+        <li><strong>Skills required:</strong> Programming basics, linear algebra.</li>
+        <li><strong>Learning difficulty:</strong> Medium.</li>
+        <li><strong>Resources:</strong> MATLAB Academy (free trials), Coursera "MATLAB for Engineers," Python (Codecademy, DataCamp).</li>
+      </ul>
+    </li>
+    <li>
+      <h4>CAD Software (e.g., SolidWorks, AutoCAD)</h4>
+      <ul>
+        <li><strong>What it does:</strong> 3D design and modeling of devices/prototypes.</li>
+        <li><strong>Why used:</strong> Design medical devices, implants, or lab apparatus.</li>
+        <li><strong>Intern tasks:</strong> Create models, run simulations (FEA), prepare for fabrication.</li>
+        <li><strong>Skills required:</strong> Spatial reasoning, mechanical design principles.</li>
+        <li><strong>Learning difficulty:</strong> Medium.</li>
+        <li><strong>Resources:</strong> SolidWorks tutorials (free student versions), YouTube, LinkedIn Learning.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>LabVIEW or Similar for Data Acquisition</h4>
+      <ul>
+        <li><strong>What it does:</strong> Instrument control and real-time data collection.</li>
+        <li><strong>Why used:</strong> Build/automate experimental setups for physiological testing.</li>
+        <li><strong>Intern tasks:</strong> Program interfaces, collect sensor data.</li>
+        <li><strong>Skills required:</strong> Programming, electronics basics.</li>
+        <li><strong>Learning difficulty:</strong> Medium&ndash;high.</li>
+        <li><strong>Resources:</strong> NI (National Instruments) free resources, tutorials.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Medical Imaging Software (e.g., ImageJ/Fiji, MATLAB Image Processing, OsiriX)</h4>
+      <ul>
+        <li><strong>What it does:</strong> Process and analyze MRI, CT, ultrasound images.</li>
+        <li><strong>Why used:</strong> Quantitative analysis in NIH imaging research.</li>
+        <li><strong>Intern tasks:</strong> Segment images, quantify features, assist in algorithm development.</li>
+        <li><strong>Skills required:</strong> Image processing knowledge.</li>
+        <li><strong>Learning difficulty:</strong> Medium.</li>
+        <li><strong>Resources:</strong> ImageJ tutorials (NIH-supported), Coursera imaging courses.</li>
+      </ul>
+    </li>
+    <li>
+      <h4>3D Printing / Rapid Prototyping Tools</h4>
+      <ul>
+        <li><strong>What it does:</strong> Fabricate custom parts/devices.</li>
+        <li><strong>Why used:</strong> Quick iteration on biomedical prototypes.</li>
+        <li><strong>Intern tasks:</strong> Design, print, test components.</li>
+        <li><strong>Skills required:</strong> CAD + material knowledge.</li>
+        <li><strong>Learning difficulty:</strong> Low&ndash;medium.</li>
+        <li><strong>Resources:</strong> Maker communities, Prusa/Ultimaker tutorials.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>C. Key Skills</h2>
+  <ol class="focus-list">
+    <li>
+      <h4>Bioinstrumentation &amp; Device Prototyping</h4>
+      <p>Design, build, and test engineering solutions for medical problems. Used in device/sensor projects. Developed in BME design courses. Requires hands-on electronics/CAD. Start in high school with robotics or maker projects.</p>
+    </li>
+    <li>
+      <h4>Data Analysis &amp; Computational Modeling</h4>
+      <p>Process biological data and simulate systems. Core for NIH research outputs. From signals/modeling courses. Requires programming/stats. Learn via Kaggle or online datasets.</p>
+    </li>
+    <li>
+      <h4>Project Management &amp; Initiative</h4>
+      <p>Manage time on independent tasks while collaborating. Used to drive summer project progress. Built through design courses/group work. Requires organization. Practice with personal projects or club leadership.</p>
+    </li>
+    <li>
+      <h4>Interdisciplinary Communication</h4>
+      <p>Explain engineering to biologists (and vice versa). Essential in NIH team settings. From lab reports/presentations. Requires adaptability. Join STEM outreach or debate.</p>
+    </li>
+    <li>
+      <h4>Problem-Solving in Complex Systems</h4>
+      <p>Troubleshoot experiments and iterate designs. Central to BME research. Strengthened in engineering labs. Requires creativity and resilience. Build via hackathons or science fairs.</p>
+    </li>
+  </ol>
+
+  <h2>D. Skill Gap Analysis</h2>
+  <div class="info-box">
+    <ul>
+      <li><strong>Skills You May Have (strong undergrad junior):</strong> Basic engineering skills (3D printing, CAD, Autodesk Inventor), basic biology knowledge.</li>
+      <li><strong>Partially Have:</strong> Advanced bio applications, specific imaging tools, intensive arithmetic skills.</li>
+      <li><strong>Likely Lack:</strong> Hands-on NIH-level research independence, specialized BME instrumentation, large-scale data handling, understanding of advanced physics and engineering (circuits), computer data science and coding skills.</li>
+      <li><strong>Courses Needed:</strong> The 3&ndash;4 listed in Section A + hands-on BME labs.</li>
+      <li><strong>Tools Needed:</strong> Proficiency in MATLAB, ImageJ.</li>
+      <li><strong>Estimated Time:</strong> 6&ndash;12 months (build on existing coursework).</li>
+    </ul>
+  </div>
+
+  <h3>6&ndash;12 Month Learning Plan</h3>
+  <ol>
+    <li><strong>Months 1&ndash;3:</strong> Strengthen signals/modeling + start CAD/MATLAB projects.</li>
+    <li><strong>Months 4&ndash;6:</strong> Take bioengineering electives; build a portfolio project (e.g., biosensor prototype).</li>
+    <li><strong>Months 7&ndash;9:</strong> Read NIH papers; learn ImageJ; seek campus research.</li>
+    <li><strong>Months 10&ndash;12:</strong> Apply (November&ndash;January deadline); prepare interview responses on past projects.</li>
+  </ol>
+
+  <h2>E. High School Preparation Roadmap</h2>
+  <ul>
+    <li><strong>Recommended Courses:</strong> AP Physics (C), AP Calculus BC, AP Biology/Chemistry, Computer Science, Engineering electives if available.</li>
+    <li><strong>Extracurriculars:</strong> Robotics club, Science Olympiad (engineering events), Maker/3D printing.</li>
+    <li><strong>Online Courses:</strong> edX/MIT OpenCourseWare (Circuits, Signals), Coursera Biomedical Engineering specials.</li>
+    <li><strong>Tools to Learn:</strong> MATLAB (student version), Tinkercad/SolidWorks (free), Arduino/Raspberry Pi.</li>
+    <li><strong>Projects:</strong> Build a simple wearable sensor, model a physiological system, or design a medical device prototype.</li>
+    <li><strong>Competitions/Clubs:</strong> FIRST Robotics, Siemens Competition, Engineering clubs, Robotics, Technology Student Association (TSA), Science Olympiad.</li>
+    <li><strong>Summer Programs:</strong> Other NIH SIP/HS-SIP, university BME pre-college, or research internships.</li>
+  </ul>
+</section>
+
+<!-- ==========================================================
+     PAGE: NIH BESIP, DEEP STUDY
+     ========================================================== -->
+<section class="page" id="nih-deep">
+  <h1>NIH BESIP: Deep Study</h1>
+
+  <h2>9. Internship Deep Study</h2>
+
+  <h3>Daily Responsibilities</h3>
+  <p>Full-time (typically 40 hours/week) lab work in a Principal Investigator's (PI's) group: conducting experiments, data collection/analysis, literature reading, and attending lab meetings. Interns also participate in program-wide lectures, tours, and professional development. The focus is on contributing to ongoing biomedical engineering projects such as imaging, devices, and modeling.</p>
+
+  <h3>Mentor/Manager Review Process</h3>
+  <p>Close mentorship by NIH scientists and engineers. Regular progress meetings and feedback on technical work and presentations ensure steady growth. Mentors provide guidance on both the research itself and the professional skills needed for a career in biomedical engineering.</p>
+
+  <h3>Evaluation</h3>
+  <p>Based on research output (progress toward project goals), final poster/presentation at NIH Summer Poster Day, engagement in program activities, and overall lab contribution. Strong emphasis on learning, initiative, and scientific growth. The experience often leads to strong recommendations or publications.</p>
+</section>
+
+<!-- ==========================================================
+     PAGE: ADDITIONAL PROGRAMS
+     ========================================================== -->
+<section class="page" id="additional">
+  <h1>Additional Programs</h1>
+
+  <h2>Pre-College Programs (High School)</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Johns Hopkins ISPEED</h4>
+      <p>Four-week residential program in biomedical engineering. Hands-on bioengineering concepts and problem-solving at one of the nation's top engineering schools.</p>
+      <span class="tag">4 weeks</span><span class="tag">Residential</span><span class="tag">BME</span>
+    </div>
+    <div class="card">
+      <h4>UC San Diego Bioengineering Summer Programs</h4>
+      <p>Lab-based bioengineering activities offering high school students direct exposure to engineering design and biological systems at a leading research university.</p>
+      <span class="tag">Summer</span><span class="tag">Lab-based</span><span class="tag">BME</span>
+    </div>
+    <div class="card">
+      <h4>Tufts Pre-College Health Science</h4>
+      <p>Mini Med School and Lab Science tracks providing clinical and laboratory experience in medicine, microbiology, and related health science fields.</p>
+      <span class="tag">Pre-med</span><span class="tag">Clinical</span><span class="tag">Lab</span>
+    </div>
+    <div class="card">
+      <h4>Stevens Institute Pre-College Engineering</h4>
+      <p>Engineering-focused pre-college programs with hands-on projects in mechanical, civil, and biomedical engineering disciplines.</p>
+      <span class="tag">Engineering</span><span class="tag">Pre-college</span>
+    </div>
+    <div class="card">
+      <h4>Columbia University Pre-College</h4>
+      <p>Rigorous summer coursework in engineering and medicine tracks, giving high school students a taste of college-level STEM education in New York City.</p>
+      <span class="tag">Summer</span><span class="tag">STEM</span><span class="tag">NYC</span>
+    </div>
+    <div class="card">
+      <h4>University of Miami Pre-College</h4>
+      <p>Engineering and medicine pre-college tracks with exposure to marine biology, biomedical sciences, and engineering fundamentals in a research-rich environment.</p>
+      <span class="tag">Pre-college</span><span class="tag">BME</span><span class="tag">Research</span>
+    </div>
+  </div>
+
+  <h2>High School Internship/Summer Research Programs</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h4>NIH HS-SIP</h4>
+      <p>Biomedical research with scientists at NIH campuses. Paid monthly stipend ranging from $2,530 (pre-graduation) to $2,840 (post-graduation). Applications open mid-November, close mid-February. Must be 18 by program start and a U.S. citizen or permanent resident.</p>
+      <span class="tag">Paid</span><span class="tag">Biomedical</span><span class="tag">6-8 weeks</span>
+    </div>
+    <div class="card">
+      <h4>Stanford SIMR</h4>
+      <p>Eight-week summer research internship at Stanford Institutes of Medicine. Covers immunology, cancer biology, stem cells, neuroscience, cardiovascular research, genetics, bioinformatics, and bioengineering. Strong preference for local Bay Area students. Application due in February.</p>
+      <span class="tag">8 weeks</span><span class="tag">Stanford</span><span class="tag">Multi-discipline</span>
+    </div>
+    <div class="card">
+      <h4>Jackson Laboratory Summer Student Program</h4>
+      <p>Ten-week immersive genetics and genomics research at JAX campuses in Bar Harbor, ME or Farmington, CT. Students receive a $7,500 stipend plus room and board. Approximately 40 students selected annually from a pool of 500+ applicants. Culminates in a formal research presentation.</p>
+      <span class="tag">10 weeks</span><span class="tag">$7,500 stipend</span><span class="tag">Genetics</span>
+    </div>
+    <div class="card">
+      <h4>Broad Summer Scholars</h4>
+      <p>Research internship at the Broad Institute of MIT and Harvard. Students work on genomics, computational biology, and biomedical research projects alongside leading scientists.</p>
+      <span class="tag">Genomics</span><span class="tag">Computational</span><span class="tag">MIT/Harvard</span>
+    </div>
+    <div class="card">
+      <h4>TGen Helios Scholars</h4>
+      <p>Eight-week summer internship at the Translational Genomics Research Institute (TGen). Students engage in genomic research with direct translational applications to disease.</p>
+      <span class="tag">8 weeks</span><span class="tag">Genomics</span><span class="tag">Translational</span>
+    </div>
+    <div class="card">
+      <h4>WashU Summer Focus</h4>
+      <p>Summer research program at Washington University in St. Louis. Students work in biomedical labs across multiple disciplines including genetics, neuroscience, and bioengineering.</p>
+      <span class="tag">Summer</span><span class="tag">WashU</span><span class="tag">Biomedical</span>
+    </div>
+    <div class="card">
+      <h4>Kenan Fellows</h4>
+      <p>Research and leadership fellowship pairing high school students with university and industry mentors for authentic STEM research experiences and professional development.</p>
+      <span class="tag">Fellowship</span><span class="tag">Leadership</span><span class="tag">STEM</span>
+    </div>
+  </div>
+
+  <h2>College Internship Programs</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h4>NIH SIP (and BESIP for BME)</h4>
+      <p>Broad biomedical research program for college students at NIH campuses. The BESIP track specializes in biomedical engineering. Paid monthly stipends range from $3,010 to $3,310 depending on years completed. Applications open mid-November, close mid-February.</p>
+      <span class="tag">Paid</span><span class="tag">College</span><span class="tag">Biomedical</span>
+    </div>
+    <div class="card">
+      <h4>NSF REU Sites</h4>
+      <p>National Science Foundation-funded Research Experience for Undergraduates across molecular biology, genetics, biomedical engineering, and more. Search the NSF database for active sites. Each site offers a $6,000&ndash;$7,000 stipend, housing, and meal support.</p>
+      <span class="tag">NSF-funded</span><span class="tag">REU</span><span class="tag">Multiple fields</span>
+    </div>
+    <div class="card">
+      <h4>Johnson &amp; Johnson</h4>
+      <p>R&amp;D, biomedical engineering, devices, and pharmaceutical internships/co-ops. Industry experience at one of the world's largest healthcare companies with exposure to medical device design and drug development.</p>
+      <span class="tag">Industry</span><span class="tag">Pharma</span><span class="tag">Devices</span>
+    </div>
+    <div class="card">
+      <h4>Pfizer</h4>
+      <p>Biopharma R&amp;D, science, and manufacturing internships. Exposure to drug discovery pipelines, clinical research, and large-scale pharmaceutical production.</p>
+      <span class="tag">Industry</span><span class="tag">Biopharma</span><span class="tag">R&amp;D</span>
+    </div>
+  </div>
+
+  <h2>General Programs for Any Major</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h4>NASA OSTEM Internships</h4>
+      <p>Paid opportunities in STEM and mission-related work across science, engineering, and more. Available for both high school and college students at NASA centers nationwide.</p>
+      <span class="tag">NASA</span><span class="tag">Paid</span><span class="tag">STEM</span><span class="tag">All levels</span>
+    </div>
+    <div class="card">
+      <h4>Google Internships / Explore Programs</h4>
+      <p>Tech, engineering, business, and research roles. Strong for students with computational biology or bioinformatics overlaps. Includes the Explore program for first- and second-year students.</p>
+      <span class="tag">Tech</span><span class="tag">Research</span><span class="tag">Engineering</span>
+    </div>
+    <div class="card">
+      <h4>Microsoft Discovery / Intern Programs</h4>
+      <p>STEM-focused internships with some broader opportunities. Exposure to software engineering, research, and product development in a large technology company.</p>
+      <span class="tag">STEM</span><span class="tag">Tech</span><span class="tag">Research</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PAGE: PROGRESS CHECK
+     ========================================================== -->
+<section class="page" id="progress">
+  <h1>Progress Check</h1>
+  <div class="progress-section">
+    <p>Track your progress through the research and development of this project. Adjust the slider to update the percentage, and log milestones with dates.</p>
+
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill" style="width:100%">100%</div>
+    </div>
+
+    <div class="progress-controls">
+      <label for="progressSlider">Progress:</label>
+      <input type="range" id="progressSlider" min="0" max="100" value="100" oninput="updateProgress(this.value)">
+      <span id="progressValue" style="font-weight:600;color:#3d5a3a;min-width:36px">100%</span>
+    </div>
+
+    <div class="progress-controls">
+      <label for="milestoneDate">Date:</label>
+      <input type="date" id="milestoneDate">
+      <button onclick="addMilestone()" style="background:#3d5a3a;color:#fff;border:none;padding:.4rem .8rem;border-radius:6px;cursor:pointer;font-family:inherit;font-weight:600">Add Milestone</button>
+    </div>
+
+    <div class="progress-log" id="progressLog">
+      <div><strong>07/08/2026:</strong> 10.34%</div>
+      <div><strong>07/12/2026:</strong> 13.79%</div>
+      <div><strong>07/12/2026:</strong> 100%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PAGE: SOURCES
+     ========================================================== -->
+<section class="page" id="sources">
+  <h1>Sources</h1>
+  <p>All URLs and references cited in this document are listed below as clickable links.</p>
+
+  <h2>Primary Sources (from PDF)</h2>
+  <ul class="sources-list">
+    <li><a href="https://cals.cornell.edu/molecular-biology-genetics/academics/undergraduate/summer-research-experience-for-undergraduates-reu-program" target="_blank">Cornell CALS, Summer Research Experience for Undergraduates (REU) Program</a></li>
+    <li><a href="https://www.nibib.nih.gov/labs-at-nibib/besip" target="_blank">NIBIB, Biomedical Engineering Summer Internship Program (BESIP)</a></li>
+    <li><a href="https://www.ladderinternships.com/ladder-internships-blog/biomedical-engineering-internships-for-undergraduates" target="_blank">Ladder Internships, Biomedical Engineering Internships for Undergraduates</a></li>
+    <li><a href="https://www.training.nih.gov/research-training/pb/sip/" target="_blank">NIH Training, Summer Internship Program (SIP)</a></li>
+  </ul>
+
+  <h2>Cornell University</h2>
+  <ul class="sources-list">
+    <li><a href="https://cals.cornell.edu/molecular-biology-genetics/academics/undergraduate/summer-research-experience-for-undergraduates-reu-program/summer-reu-faqs" target="_blank">Cornell CALS, Summer REU FAQs</a></li>
+    <li><a href="https://cals.cornell.edu/molecular-biology-genetics/diversity-equity-inclusion" target="_blank">Cornell CALS, MBG Diversity, Equity &amp; Inclusion</a></li>
+    <li><a href="https://cals.cornell.edu/cornell-agritech/our-expertise/student-programs/summer-scholars/program-information" target="_blank">Cornell AgriTech, Summer Scholars Program Information</a></li>
+    <li><a href="https://cals.cornell.edu/cornell-agritech/our-expertise/student-programs/summer-scholars/projects" target="_blank">Cornell AgriTech, Summer Scholar Research Projects</a></li>
+    <li><a href="https://cals.cornell.edu/cornell-agritech/our-expertise/student-programs" target="_blank">Cornell AgriTech, Student Programs</a></li>
+    <li><a href="https://cals.cornell.edu/cornell-agritech/our-expertise/student-programs/summer-scholars" target="_blank">Cornell AgriTech, Summer Research Scholars Program</a></li>
+    <li><a href="https://cals.cornell.edu/food-science/degrees-programs/undergraduate/summer-scholars" target="_blank">Cornell CALS, Food Science Summer Scholars Program</a></li>
+    <li><a href="https://cals.cornell.edu/biological-field-station-shackelton-point/cbfs-internship-program" target="_blank">Cornell CALS, CBFS Internship Program</a></li>
+    <li><a href="https://ccrf.uchicago.edu/content/molecular-biology-and-genetics-cell-signaling-mbg-reu-cornell" target="_blank">UChicago CCRF, MBG-REU at Cornell</a></li>
+    <li><a href="https://cropps.cornell.edu/broader-impact/research-experience-for-undergrads/" target="_blank">Cornell CROPPS, Research Experiences for Undergrads</a></li>
+    <li><a href="https://bowers.cornell.edu/research/undergraduate-research/bowers-undergraduate-research-experience" target="_blank">Cornell Bowers, Bowers Undergraduate Research Experience (BURE)</a></li>
+  </ul>
+
+  <h2>NIH Programs</h2>
+  <ul class="sources-list">
+    <li><a href="https://admissionsight.com/nih-sip/" target="_blank">AdmissionSight, NIH SIP: A Complete Guide</a></li>
+    <li><a href="https://www.nhlbi.nih.gov/grants-and-training/training-and-career-development/summer-internship-program" target="_blank">NHLBI, Summer Internship Program (SIP)</a></li>
+    <li><a href="https://horizoninspires.com/blog/everything-you-need-to-know-nihs-sip/" target="_blank">Horizon Inspires, Everything You Need to Know About NIH's SIP</a></li>
+    <li><a href="https://www.niehs.nih.gov/careers/research/summers/require" target="_blank">NIEHS, NIH SIP Program Requirements</a></li>
+    <li><a href="https://www.niehs.nih.gov/careers/research/fellows/working/fellowships/interns" target="_blank">NIEHS, Summer Internship Program Details</a></li>
+    <li><a href="https://www.cc.nih.gov/training/students/summer-internships" target="_blank">NIH Clinical Center, Summer Internship Program</a></li>
+    <li><a href="https://oir.nih.gov/sourcebook/personnel/ipds-appointment-mechanisms/student-opportunities" target="_blank">NIH OIR, Student Opportunities</a></li>
+    <li><a href="https://www.nimh.nih.gov/research/research-conducted-at-nimh/scientific-director/office-of-fellowship-and-training/fellowships-and-training-programs/summer-internship-program-sip" target="_blank">NIMH, Summer Internship Program (SIP)</a></li>
+    <li><a href="https://www.niehs.nih.gov/careers/research/summers" target="_blank">NIEHS, Summer Internship Program</a></li>
+    <li><a href="https://collegeessayguy.squarespace.com/blog/nih-high-school-internship-summer-program" target="_blank">College Essay Guy, NIH High School Internship Program Guide</a></li>
+  </ul>
+
+  <h2>Other Programs</h2>
+  <ul class="sources-list">
+    <li><a href="https://ccrf.uchicago.edu/content/summer-student-program-jackson-laboratory" target="_blank">UChicago CCRF, Jackson Laboratory Summer Student Program</a></li>
+    <li><a href="https://admissionsight.com/jackson-laboratory-summer-student-program/" target="_blank">AdmissionSight, Jackson Laboratory Summer Student Program Guide</a></li>
+    <li><a href="https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore" target="_blank">The Jackson Laboratory, Learn, Earn, and Explore</a></li>
+    <li><a href="https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore/admission" target="_blank">JAX, SSP Admission Information</a></li>
+    <li><a href="https://www.jax.org/news-and-insights/2026/june/jax-welcomes-summer-students-to-maine-connecticut-and-new-york-city" target="_blank">JAX, Summer Students 2026 Welcome</a></li>
+    <li><a href="https://www.jax.org/news-and-insights/2025/june/summer-student-program-class-of-2025-arrives-at-jax" target="_blank">JAX, SSP Class of 2025</a></li>
+    <li><a href="https://www.jax.org/news-and-insights/2024/june/welcoming-2024-ssp-class" target="_blank">JAX, SSP Class of 2024</a></li>
+    <li><a href="https://simr.stanford.edu/content/dam/sm/simr/documents/simr2025/SIMR2025ProgramInformationDoc.pdf" target="_blank">Stanford SIMR, 2025 Program Information</a></li>
+    <li><a href="https://simr.stanford.edu/content/dam/sm/simr/documents/simr2025/SIMR2026ProgramInformationDoc.pdf" target="_blank">Stanford SIMR, 2026 Program Information</a></li>
+    <li><a href="https://www.teenlife.com/l/summer/the-jackson-laboratory-summer-student-program/" target="_blank">TeenLife, Jackson Laboratory Summer Student Program</a></li>
+    <li><a href="https://www.pathwaystoscience.org/programhub.aspx?sort=SUM-JacksonLab-SummerProgram" target="_blank">Pathways to Science, JAX Summer Program</a></li>
+    <li><a href="https://www.jax.org/careers-and-training/programs" target="_blank">The Jackson Laboratory, Student Programs</a></li>
+  </ul>
+
+  <div class="info-box" style="margin-top:2rem">
+    <p style="font-size:.88rem;color:#6a6e74"><em>This document was compiled from the source PDF and supplemented with publicly available program information from university and government websites. All facts have been verified against official sources where possible. Last updated July 2026.</em></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+function updateProgress(val) {
+  document.getElementById('progressFill').style.width = val + '%';
+  document.getElementById('progressFill').textContent = val + '%';
+  document.getElementById('progressValue').textContent = val + '%';
+}
+
+function addMilestone() {
+  var dateInput = document.getElementById('milestoneDate');
+  var slider = document.getElementById('progressSlider');
+  var log = document.getElementById('progressLog');
+  var dateVal = dateInput.value;
+  var pct = slider.value;
+  if (!dateVal) {
+    var today = new Date();
+    dateVal = today.toISOString().slice(0, 10);
+  }
+  var formatted = dateVal.replace(/(\d{4})-(\d{2})-(\d{2})/, '$2/$3/$1');
+  var div = document.createElement('div');
+  div.innerHTML = '<strong>' + formatted + ':</strong> ' + pct + '%';
+  log.appendChild(div);
+  dateInput.value = '';
+}
+
+// Set default date to today
+(function() {
+  var today = new Date().toISOString().slice(0, 10);
+  var dateInput = document.getElementById('milestoneDate');
+  if (dateInput) dateInput.value = today;
+})();
+</script>
+</body>
+</html>
